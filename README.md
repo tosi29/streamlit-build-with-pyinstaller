@@ -28,6 +28,7 @@ uv run streamlit-desktop-app build app.py \
   --pyinstaller-options \
     --clean \
     --onefile \
+    --windowed \
     --add-data ".env:." \
     --collect-all dotenv
 ```

@@ -34,6 +34,7 @@ jobs:
           --pyinstaller-options \
             --clean \
             --onefile \
+            --windowed \
             --add-data ".env:." \
             --collect-all dotenv
 
@@ -45,6 +46,7 @@ jobs:
           --pyinstaller-options `
             --clean `
             --onefile `
+            --windowed `
             --add-data ".env;." `
             --collect-all dotenv
 
