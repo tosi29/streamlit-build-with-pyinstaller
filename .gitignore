@@ -1,0 +1,17 @@
+# PyInstaller
+/build/
+/dist/
+*.spec
+
+# Python
+.venv/
+virtualenv/
+venv/
+*.pyc
+__pycache__/
+
+# OS
+.DS_Store
+
+# IDE
+.idea/

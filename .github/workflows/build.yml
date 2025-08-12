@@ -1,0 +1,56 @@
+name: Build Application
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up uv
+      uses: astral-sh/setup-uv@v6
+      with:
+        version: 0.7.19
+
+    - name: Install Python
+      run: uv python install
+
+    - name: Install dependencies
+      run: uv sync --locked --all-extras --dev
+
+    - name: Build the application on macOS
+      if: runner.os == 'macOS'
+      run: |
+        uv run streamlit-desktop-app build app.py \
+          --name "app" \
+          --pyinstaller-options \
+            --clean \
+            --onefile \
+            --add-data ".env:." \
+            --collect-all dotenv
+
+    - name: Build the application on Windows
+      if: runner.os == 'Windows'
+      run: |
+        uv run streamlit-desktop-app build app.py `
+          --name "app" `
+          --pyinstaller-options `
+            --clean `
+            --onefile `
+            --add-data ".env;." `
+            --collect-all dotenv
+
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: app-${{ matrix.os }}
+        path: dist/
+        retention-days: 7
